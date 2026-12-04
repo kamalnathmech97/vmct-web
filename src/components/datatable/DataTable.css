@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Custom AG Grid theme  (ag-theme-alpine + .custom-ag-grid)
+   Brand: maroon #681C32 header · white text · warm cream borders
+   ========================================================================== */
+
+/* ---------- 1. Theme variables (do most of the work, no !important) ------- */
+
+.custom-ag-grid.ag-theme-alpine {
+  --ag-font-family: inherit;               /* match the rest of the app (MUI) */
+  --ag-font-size: 14px;
+  --ag-foreground-color: #2b1f23;
+  --ag-background-color: #ffffff;
+
+  --ag-header-height: 48px;
+  --ag-row-height: 48px;
+  --ag-cell-horizontal-padding: 16px;
+
+  /* header */
+  --ag-header-background-color: #681c32;   /* brand maroon */
+  --ag-header-foreground-color: #ffffff;
+  --ag-header-column-separator-color: rgba(255, 255, 255, 0.18);
+  --ag-header-column-resize-handle-color: rgba(255, 255, 255, 0.4);
+
+  /* rows */
+  --ag-odd-row-background-color: #fbf8f4;
+  --ag-row-hover-color: rgba(104, 28, 50, 0.06);
+  --ag-selected-row-background-color: rgba(104, 28, 50, 0.12);
+  --ag-row-border-color: #efe7de;
+  --ag-border-color: #e8d9c8;
+
+  /* accents: checkboxes, focus rings, active filter etc. */
+  --ag-active-color: #681c32;
+  --ag-checkbox-checked-color: #681c32;
+  --ag-input-focus-border-color: #681c32;
+  --ag-range-selection-border-color: #681c32;
+  --ag-control-panel-background-color: #fbf8f4;
+  --ag-modal-overlay-background-color: rgba(255, 255, 255, 0.7);
+
+  /* shape + frame */
+  border: 1px solid #e8d9c8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(104, 28, 50, 0.07);
+}
+
+/* ---------- 2. Header ---------------------------------------------------- */
+
+.custom-ag-grid .ag-header,
+.custom-ag-grid .ag-header-row,
+.custom-ag-grid .ag-header-cell {
+  background-color: #681c32;
+  color: #ffffff;
+}
+
+.custom-ag-grid .ag-header {
+  border-bottom: 2px solid #e8c9a8;        /* thin warm-gold rule under the maroon bar */
+}
+
+.custom-ag-grid .ag-header-cell-text,
+.custom-ag-grid .ag-header-cell-label {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* sorted column: slightly lighter maroon so the active sort is obvious */
+.custom-ag-grid .ag-header-cell-sorted-asc,
+.custom-ag-grid .ag-header-cell-sorted-desc {
+  background-color: #7d2a44;
+}
+
+/* keyboard focus on header cells */
+.custom-ag-grid .ag-header-cell:focus-visible,
+.custom-ag-grid .ag-header-cell.ag-header-active:focus-visible {
+  outline: 2px solid #e8c9a8;
+  outline-offset: -2px;
+}
+
+/* ---------- 3. Header icons (sort / menu / filter) ----------------------- */
+/* Scoped to the header only so popups, menus and the paging bar keep their
+   normal dark icons on white.                                               */
+
+/* inactive: clearly visible on maroon */
+.custom-ag-grid .ag-header .ag-icon,
+.custom-ag-grid .ag-header .ag-header-icon,
+.custom-ag-grid .ag-header .ag-sort-indicator-icon {
+  color: rgba(255, 255, 255, 0.8) !important;
+  fill: rgba(255, 255, 255, 0.8) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.8) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: 16px;
+  transition: color 0.15s ease;
+}
+
+/* hover: full white */
+.custom-ag-grid .ag-header-cell:hover .ag-icon,
+.custom-ag-grid .ag-header-cell:hover .ag-header-icon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* active sort + active filter: warm gold, distinct from inactive white */
+.custom-ag-grid .ag-header-cell-sorted-asc .ag-icon,
+.custom-ag-grid .ag-header-cell-sorted-desc .ag-icon,
+.custom-ag-grid .ag-header-cell-filtered .ag-icon {
+  color: #f2d7b6 !important;
+  fill: #f2d7b6 !important;
+  -webkit-text-fill-color: #f2d7b6 !important;
+}
+
+/* Inactive (unsorted) sort icon: AG Grid hides it unless unSortIcon is true.
+   This forces it on for columns that are NOT currently sorted, so it works
+   even if the grid option isn't passed through. Two class names cover older
+   and newer AG Grid versions.                                               */
+.custom-ag-grid .ag-header-cell:not(.ag-header-cell-sorted-asc):not(.ag-header-cell-sorted-desc) .ag-sort-none-icon,
+.custom-ag-grid .ag-header-cell:not(.ag-header-cell-sorted-asc):not(.ag-header-cell-sorted-desc) .ag-sort-none-indicator {
+  display: inline-flex !important;
+}
+
+/* Menu (three-dot / hamburger) and filter buttons are hover-only by default. */
+.custom-ag-grid .ag-header-cell-menu-button,
+.custom-ag-grid .ag-header-cell-filter-button {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.custom-ag-grid .ag-header-cell-menu-button:hover,
+.custom-ag-grid .ag-header-cell-filter-button:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+}
+
+/* ---------- 4. Floating filters ------------------------------------------ */
+
+.custom-ag-grid .ag-floating-filter {
+  background-color: #faf6f1;
+  border-bottom: 1px solid #e8d9c8;
+}
+
+.custom-ag-grid .ag-floating-filter-input .ag-input-field-input,
+.custom-ag-grid .ag-floating-filter .ag-input-field-input {
+  border-radius: 6px;
+  border: 1px solid #e8d9c8;
+  background-color: #ffffff;
+}
+
+.custom-ag-grid .ag-floating-filter .ag-input-field-input:focus {
+  border-color: #681c32;
+  box-shadow: 0 0 0 2px rgba(104, 28, 50, 0.15);
+}
+
+/* floating-filter button icons sit on a light background: keep them dark */
+.custom-ag-grid .ag-floating-filter-button .ag-icon {
+  color: #681c32 !important;
+  fill: #681c32 !important;
+}
+
+/* ---------- 5. Rows & cells ---------------------------------------------- */
+
+.custom-ag-grid .ag-row {
+  transition: background-color 0.12s ease;
+}
+
+/* zebra, hover and selection come from the variables above.
+   (":nth-child(even)" is unreliable in AG Grid because rows are positioned
+   absolutely, so the variable-based striping replaces it.)                  */
+
+/* selected row: maroon accent bar on its first cell */
+.custom-ag-grid .ag-row-selected .ag-cell:first-child {
+  box-shadow: inset 3px 0 0 #681c32;
+}
+
+/* remove the heavy focus box, keep a faint keyboard indicator */
+.custom-ag-grid .ag-cell-focus:not(.ag-cell-range-selected) {
+  border: 1px solid transparent !important;
+  outline: none !important;
+}
+
+.custom-ag-grid .ag-cell:focus-visible {
+  outline: 2px solid rgba(104, 28, 50, 0.45);
+  outline-offset: -2px;
+}
+
+/* ---------- 6. Pagination footer ----------------------------------------- */
+
+.custom-ag-grid .ag-paging-panel {
+  min-height: 52px;
+  padding: 0 12px;
+  border-top: 1px solid #e8d9c8;
+  background-color: #fbf8f4;
+  color: #6b5a5f;
+  font-size: 13px;
+}
+
+.custom-ag-grid .ag-paging-button .ag-icon {
+  color: #681c32;
+}
+
+.custom-ag-grid .ag-paging-button.ag-disabled .ag-icon {
+  color: #c9bcc0;
+}
+
+.custom-ag-grid .ag-paging-button:not(.ag-disabled):hover .ag-icon {
+  color: #4d1425;
+}
+
+.custom-ag-grid .ag-paging-row-summary-panel-number,
+.custom-ag-grid .ag-paging-page-summary-panel {
+  font-weight: 600;
+  color: #2b1f23;
+}
+
+/* ---------- 7. Popups: column menu, filter panel, context menu ------------ */
+
+.ag-theme-alpine .ag-menu,
+.ag-theme-alpine .ag-popup-child:not(.ag-tooltip-custom) {
+  border: 1px solid #e8d9c8;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(43, 31, 35, 0.16);
+  overflow: hidden;
+}
+
+.ag-theme-alpine .ag-menu-option-active,
+.ag-theme-alpine .ag-menu-option:hover {
+  background-color: rgba(104, 28, 50, 0.08);
+}
+
+.ag-theme-alpine .ag-filter-apply-panel-button {
+  border-radius: 6px;
+}
+
+.ag-theme-alpine .ag-standard-button[ref="applyFilterButton"],
+.ag-theme-alpine .ag-filter-apply-panel-button[ref="applyFilterButton"] {
+  background-color: #681c32;
+  border-color: #681c32;
+  color: #ffffff;
+}
+
+.ag-theme-alpine .ag-standard-button[ref="applyFilterButton"]:hover {
+  background-color: #4d1425;
+  border-color: #4d1425;
+}
+
+/* ---------- 8. Overlays (loading / no rows) ------------------------------ */
+
+.custom-ag-grid .ag-overlay-no-rows-center,
+.custom-ag-grid .ag-overlay-loading-center {
+  padding: 16px 24px;
+  border: 1px solid #e8d9c8;
+  border-radius: 10px;
+  background-color: #fbf8f4;
+  color: #6b5a5f;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* ---------- 9. Scrollbars ------------------------------------------------ */
+
+.custom-ag-grid ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.custom-ag-grid ::-webkit-scrollbar-track {
+  background: #f4ede6;
+}
+
+.custom-ag-grid ::-webkit-scrollbar-thumb {
+  background: #d3c2b2;
+  border-radius: 10px;
+  border: 2px solid #f4ede6;
+}
+
+.custom-ag-grid ::-webkit-scrollbar-thumb:hover {
+  background: #681c32;
+}
+
+/* ---------- 10. Small screens -------------------------------------------- */
+
+@media (max-width: 600px) {
+  .custom-ag-grid.ag-theme-alpine {
+    --ag-header-height: 44px;
+    --ag-row-height: 52px;               /* roomier tap targets for row actions */
+    --ag-cell-horizontal-padding: 12px;
+    --ag-font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .custom-ag-grid .ag-paging-panel {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+    row-gap: 4px;
+  }
+
+  /* page-size picker takes space the pager needs on phones */
+  .custom-ag-grid .ag-paging-page-size {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-ag-grid .ag-row,
+  .custom-ag-grid .ag-header .ag-icon {
+    transition: none;
+  }
+}
