@@ -335,6 +335,7 @@ const DonationDialogForm = ({ open, donation, onClose, onSave, onDelete }) => {
                         <TextField
                             id="locality"
                             fullWidth
+                            
                             placeholder="Enter locality"
                             value={form.locality}
                             onChange={setField("locality")}
